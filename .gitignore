@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+release/
+
+# TypeScript incremental build cache
+*.tsbuildinfo
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+.trae/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+*.log
+
+# SQLite databases (user data)
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Electron
+out/
+
+# Stray compiled artifacts in source tree
+src/shared/*.js
+src/shared/*.js.map
+src/shared/*.d.ts.map
+
+# Temporary
+tmp/
+temp/

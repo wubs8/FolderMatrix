@@ -1,0 +1,297 @@
+:root {
+  /* ─── 静态变量（固定不变） ─── */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 20px;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --danger: #ef4444;
+  --info: #3b82f6;
+  --color-folder: #f59e0b;
+  --color-image: #f97316;
+  --color-video: #ec4899;
+  --color-audio: #8b5cf6;
+  --color-doc: #2563eb;
+  --color-pdf: #ef4444;
+  --color-code: #10b981;
+  --color-archive: #f59e0b;
+  --color-text: #64748b;
+  --space-xs: 4px;
+  --space-sm: 8px;
+  --space-md: 12px;
+  --space-lg: 16px;
+  --space-xl: 24px;
+}
+
+/* ─── 主题动态变量由 themeStore.applyCSSVariables() 通过 inline style 管理 ─── */
+
+/* ─── 全局重置 ─── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  height: 100%;
+  width: 100%;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-primary);
+}
+
+/* ─── 滚动条 ─── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d0d5dd;
+  border-radius: 3px;
+  transition: background 0.2s;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #98a2b3;
+}
+
+/* ─── 文件列表选中行 ─── */
+.ant-table-tbody > tr.ant-table-row.selected-file-row > td {
+  background-color: var(--accent-bg) !important;
+}
+.ant-table-tbody > tr.ant-table-row.selected-file-row:hover > td {
+  background-color: var(--accent-bg) !important;
+}
+.ant-table-tbody > tr.ant-table-row.selected-file-row {
+  position: relative;
+}
+.ant-table-tbody > tr.ant-table-row.selected-file-row::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 3px;
+  height: 100%;
+  background: var(--accent);
+  z-index: 1;
+  border-radius: 0 2px 2px 0;
+}
+
+/* ─── 文件列表行悬停 ─── */
+.ant-table-tbody > tr.ant-table-row:hover > td {
+  background-color: var(--bg-hover) !important;
+}
+
+/* ─── 卡片式容器 ─── */
+.fm-card {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-sm);
+  border: 1px solid var(--border-light);
+  transition: box-shadow 0.2s, border-color 0.2s;
+}
+.fm-card:hover {
+  box-shadow: var(--shadow-md);
+  border-color: var(--border-hover);
+}
+
+/* ─── 侧边栏 ─── */
+.ant-layout-sider {
+  background: var(--bg-secondary) !important;
+  border-right: 1px solid var(--border-light);
+  backdrop-filter: blur(var(--theme-card-blur));
+  -webkit-backdrop-filter: blur(var(--theme-card-blur));
+}
+
+/* ─── 主内容区 ─── */
+.ant-layout-content {
+  background: var(--bg-primary);
+}
+
+/* ─── 工具栏动作按钮 ─── */
+.fm-toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+  transition: all 0.15s;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+}
+.fm-toolbar-btn:hover {
+  background: var(--bg-hover);
+  color: var(--text-primary);
+}
+
+/* ─── 胶囊式视图切换 ─── */
+.fm-view-capsule {
+  display: inline-flex;
+  background: var(--bg-tertiary);
+  border-radius: var(--radius-lg);
+  padding: 2px;
+  gap: 1px;
+}
+.fm-view-capsule-item {
+  padding: 4px 12px;
+  border-radius: var(--radius-md);
+  font-size: 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: all 0.15s;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.fm-view-capsule-item:hover {
+  color: var(--text-primary);
+}
+.fm-view-capsule-item.active {
+  background: var(--bg-secondary);
+  color: var(--accent);
+  box-shadow: var(--shadow-sm);
+  font-weight: 500;
+}
+
+/* ─── 搜索框包装 ─── */
+.fm-search-input .ant-input {
+  background: var(--bg-tertiary) !important;
+  border-radius: 0 !important;
+  border: 1px solid var(--border-light) !important;
+  transition: all 0.2s !important;
+  height: 32px !important;
+}
+.fm-search-input .ant-input:hover {
+  background: var(--bg-secondary) !important;
+  border-color: var(--text-tertiary) !important;
+}
+.fm-search-input .ant-input:focus {
+  background: var(--bg-secondary) !important;
+  border-color: var(--accent) !important;
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.1) !important;
+}
+.fm-search-input.ant-input-affix-wrapper {
+  border-radius: 0 !important;
+}
+.fm-search-input .ant-input-prefix {
+  color: var(--text-tertiary);
+}
+
+/* ─── 树状列表面包屑 ─── */
+.fm-breadcrumb {
+  padding: 6px 0;
+}
+.fm-breadcrumb .ant-breadcrumb-link {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+.fm-breadcrumb .ant-breadcrumb-link:hover {
+  color: var(--accent);
+}
+
+/* ─── 快速访问/书签 ─── */
+.fm-bookmark-item {
+  padding: 5px 12px 5px 24px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  border-radius: 0;
+  transition: all 0.15s;
+  color: var(--text-primary);
+}
+.fm-bookmark-item:hover {
+  background: var(--bg-hover);
+}
+.fm-bookmark-item.active {
+  color: var(--accent);
+  background: var(--accent-bg);
+}
+
+/* ─── 文件树 ─── */
+.fm-tree-container {
+  padding: 0 4px;
+}
+.fm-tree-container .ant-tree-node-content-wrapper {
+  border-radius: var(--radius-sm) !important;
+  transition: all 0.15s !important;
+}
+.fm-tree-container .ant-tree-node-content-wrapper:hover {
+  background: var(--bg-hover) !important;
+}
+.fm-tree-container .ant-tree-treenode-selected > .ant-tree-node-content-wrapper {
+  background: var(--accent-bg) !important;
+  color: var(--accent) !important;
+}
+
+/* ─── 放射状图 ─── */
+.fm-radial-container {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: linear-gradient(135deg, #f8f9fc 0%, #edf1f7 100%);
+}
+
+/* ─── 磨砂玻璃浮动工具栏 ─── */
+.fm-glass-toolbar {
+  backdrop-filter: blur(var(--theme-ui-blur));
+  -webkit-backdrop-filter: blur(var(--theme-ui-blur));
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 6px 10px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ─── 状态栏/提示栏 ─── */
+.fm-banner-warning {
+  padding: 5px 16px;
+  background: #fffbeb;
+  border-bottom: 1px solid #fde68a;
+  color: #b45309;
+  font-size: 13px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ─── 微动画 ─── */
+.fm-fade-in {
+  animation: fmFadeIn 0.2s ease-out;
+}
+@keyframes fmFadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.fm-hover-lift {
+  transition: transform 0.15s, box-shadow 0.15s;
+}
+.fm-hover-lift:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-md);
+}
